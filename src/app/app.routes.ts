@@ -1,26 +1,12 @@
-import { Routes } from '@angular/router';
-
+import { Routes, Router } from '@angular/router';
+import { inject } from '@angular/core';
+import { NailApiService } from './services/nail-api.service';
 export const routes: Routes = [
-  {
-    path: '',
-    redirectTo: 'login',
-    pathMatch: 'full',
-  },
-  {
-    path: 'login',
-    loadComponent: () => import('./pages/login/login.page').then(m => m.LoginPage),
-  },
-  {
-    path: 'tab2',
-    loadComponent: () => import('./tab2/tab2.page').then(m => m.Tab2Page),
-  },
-  {
-    path: 'tab3',
-    loadComponent: () => import('./tab3/tab3.page').then(m => m.Tab3Page),
-  },
-  {
-    path: 'tabs',
-    redirectTo: 'tab2',
-    pathMatch: 'full'
-  }
+ {path:'',redirectTo:'login',pathMatch:'full'},
+ {path:'login',loadComponent:()=>import('./pages/login/login.page').then(m=>m.LoginPage)},
+ {path:'salon',canActivate:[() => {
+    const api = inject(NailApiService);
+    return api.user ? true : inject(Router).parseUrl('/login');
+  }],loadComponent:()=>import('./pages/salon/salon.page').then(m=>m.SalonPage)},
+ {path:'**',redirectTo:'login'}
 ];
