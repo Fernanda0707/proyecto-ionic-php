@@ -1,7 +1,11 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule } from '@ionic/angular';
+import {
+  IonHeader, IonToolbar, IonTitle, IonContent, IonItem, IonInput,
+  IonTextarea, IonCard, IonCardHeader, IonCardTitle, IonCardContent,
+  IonIcon, IonButton, IonGrid, IonRow, IonCol, IonImg
+} from '@ionic/angular';
 import { FotoService } from '../services/foto.service';
 
 @Component({
@@ -12,7 +16,9 @@ import { FotoService } from '../services/foto.service';
   imports: [
     CommonModule,
     FormsModule,
-    IonicModule
+    IonHeader, IonToolbar, IonTitle, IonContent, IonItem, IonInput,
+    IonTextarea, IonCard, IonCardHeader, IonCardTitle, IonCardContent,
+    IonIcon, IonButton, IonGrid, IonRow, IonCol, IonImg
   ]
 })
 export class Tab1Page {
