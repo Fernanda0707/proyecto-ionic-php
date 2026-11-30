@@ -107,3 +107,9 @@ resultado = await Promise.race([tarea, limite]);
 
 ## Conclusión
 El proyecto integra módulos del curso en una única aplicación con repositorio auditable. Se registraron errores históricos reales, correcciones de esta auditoría y riesgos pendientes. **La inspección de código no reemplaza pruebas de ejecución**: las casillas anteriores deben completarse con resultados o capturas reales.
+
+## 8. Ejecución reportada por la estudiante el 29 de noviembre de 2026
+- **Compilación:** `npm run build` → `Application bundle generation complete` (12.124 s). **Aprobada en el equipo de la estudiante.**
+- **Pruebas automáticas:** `npx ng test --watch=false --browsers=ChromeHeadless` → **fallaron antes de ejecutar tests** por error de compilación `TS2305: Module '@ionic/angular' has no exported member 'IonicModule'` en `src/app/tab1/tab1.page.ts:4:9`.
+- **Corrección posterior aplicada:** reemplazado `IonicModule` por imports individuales de componentes standalone usados por `tab1.page.html`.
+- **Pendiente:** volver a ejecutar pruebas para saber si surgen otros errores o si finalizan correctamente. No se presentan pruebas unitarias como aprobadas hasta ver un reporte real.
