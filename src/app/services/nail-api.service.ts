@@ -77,7 +77,16 @@ export class NailApiService {
   }
   async logout() {
     try { if(this.token) await this.http.post(this.url('logout'),{},this.config()); }
-    finally { this.token=''; this.user=null; sessionStorage.removeItem('nail_token'); sessionStorage.removeItem('nail_user'); }
+    finally {
+      // Se borra la información de citas almacenada localmente al salir de la cuenta.
+      const cacheCitas = this.cacheKey('appointments');
+      const colaNotas = this.pendingKey();
+      localStorage.removeItem(cacheCitas);
+      localStorage.removeItem(colaNotas);
+      this.token=''; this.user=null;
+      sessionStorage.removeItem('nail_token');
+      sessionStorage.removeItem('nail_user');
+    }
   }
   async services(): Promise<NailService[]> {
     const r=await this.http.get<Envelope<NailService[]>>(this.url('services')); this.writeCache('services',r.data.data); return r.data.data;

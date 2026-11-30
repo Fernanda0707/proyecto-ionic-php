@@ -49,3 +49,6 @@ El APK actual usa `http://localhost:8000/nails.php`: en el dispositivo **localho
 - Errores tratados: permiso denegado, GPS apagado, ubicación no disponible, tiempo agotado y origen web inseguro.
 - Guía de pruebas y grabación: `docs/GEOLOCALIZACION_Y_EVIDENCIAS.md`.
 - **Importante:** después de hacer git pull ejecuta `npm install` (actualiza package-lock si hace falta), `npm run build` y `npx cap sync android`. La ejecución GPS real y capturas deben realizarse en dispositivo; no se simulan.
+
+## Auditoría técnica final (2026-11-29)
+Se integraron reglas de contexto GPS/red, control de acceso local a la pantalla, limpieza de caché al cerrar sesión y corrección de regex de CORS. El informe, tabla de errores, código asistido por IA, ejemplo TS2322 y pruebas están en [docs/AUDITORIA_INTEGRACION_FINAL.md](docs/AUDITORIA_INTEGRACION_FINAL.md). El build/APK y las pruebas automáticas de este commit requieren ejecución en el equipo; no afirmar resultados sin evidencia.
