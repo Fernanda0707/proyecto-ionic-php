@@ -113,3 +113,20 @@ El proyecto integra módulos del curso en una única aplicación con repositorio
 - **Pruebas automáticas:** `npx ng test --watch=false --browsers=ChromeHeadless` → **fallaron antes de ejecutar tests** por error de compilación `TS2305: Module '@ionic/angular' has no exported member 'IonicModule'` en `src/app/tab1/tab1.page.ts:4:9`.
 - **Corrección posterior aplicada:** reemplazado `IonicModule` por imports individuales de componentes standalone usados por `tab1.page.html`.
 - **Pendiente:** volver a ejecutar pruebas para saber si surgen otros errores o si finalizan correctamente. No se presentan pruebas unitarias como aprobadas hasta ver un reporte real.
+
+## 9. Resultado confirmado de las pruebas automatizadas (29 de noviembre de 2026)
+**Evidencia:** salida de PowerShell compartida por la estudiante desde `D:\\Proyectos\\NailStudioNuevo`.
+
+**Comando ejecutado:**
+```powershell
+npx ng test --watch=false --browsers=ChromeHeadless
+```
+
+**Resultados observados:**
+```text
+Application bundle generation complete. [1.939 seconds]
+Chrome Headless 149.0.0.0 (Windows 10): Executed 11 of 11 SUCCESS
+TOTAL: 11 SUCCESS
+```
+
+**Conclusión:** suite de 11 pruebas **aprobada** en el equipo de la estudiante, tras corregir el error de importación `IonicModule` en `src/app/tab1/tab1.page.ts`. Esto verifica la suite automatizada existente, incluyendo los casos de reglas contextuales, pero **no** verifica por sí mismo todos los endpoints PHP/MariaDB, conectividad móvil, compilación APK ni escenarios manuales. Las entradas históricas P05–P08 y P12 deben leerse considerando esta evidencia posterior: los casos unitarios ya se ejecutaron con éxito; APK y revisión de dependencias siguen pendientes.
